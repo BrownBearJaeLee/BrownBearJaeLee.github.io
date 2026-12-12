@@ -1,0 +1,71 @@
+/* 기술 문서 / 명령어 정리용 표 스타일 */
+.post-content table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+  border-top: 2px solid var(--primary); /* 상단 굵은 선으로 표 시작 강조 */
+  border-bottom: 2px solid var(--border);
+}
+
+/* 헤더(th) 스타일 */
+.post-content table th {
+  background-color: var(--code-bg);
+  color: var(--primary);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap; /* 헤더 줄바꿈 방지 */
+}
+
+/* 본문 셀(td) 기본 스타일 - 세로선 제거로 빈칸 시각적 피로도 감소 */
+.post-content table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top; /* 여러 줄 설명이 있어도 위쪽 정렬 유지 */
+  line-height: 1.5;
+}
+
+/* 1열 (카테고리: 디렉토리 관련 등) 강조 */
+.post-content table td:nth-child(1) {
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+/* 2열 (Command: pwd, cd 등) 코드 느낌 강조 */
+.post-content table td:nth-child(2) {
+  font-family: var(--font-mono, monospace);
+  font-weight: 700;
+  color: #e06c75; /* 다크/라이트 모두 잘 보이는 포인트 컬러 */
+  white-space: nowrap;
+}
+
+/* 3열 (Full Form) */
+.post-content table td:nth-child(3) {
+  color: var(--secondary);
+  font-size: 0.85rem;
+}
+
+/* 4열 (Options: ~, /, -, .. 등) 고정폭 폰트 적용 */
+.post-content table td:nth-child(4) {
+  font-family: var(--font-mono, monospace);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 마우스 올렸을 때 현재 읽는 행만 은은하게 강조 */
+.post-content table tbody tr:hover {
+  background-color: var(--code-bg);
+  transition: background-color 0.15s ease;
+}
+
+/* 모바일 화면 가로 스크롤 대응 */
+@media screen and (max-width: 768px) {
+  .post-content table {
+    display: block;
+    overflow-x: auto;
+  }
+}
