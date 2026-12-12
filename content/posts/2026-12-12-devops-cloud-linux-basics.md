@@ -34,15 +34,19 @@ Terminal에서 다음으로 설정 인터넷 설정 확인
 SELinux 모드: Red Hat 계열 Linux가 사용하는 보안 기능. 활성화시 패킷 차단 가능성이 있음  
 02:17:00
 
-## Linux 기본 명령어  
+## Linux 기본 명령어
 
 ![image.png](/images/image.png)
 
-| Command<br>pwd | <br>Present Working Directory | 현재 작업 디렉토리 위치 표시 |
-| -------------- | ----------------------------- | ---------------- |
-| cd |  |  |
-|  |  |  |
-|  |  |  |
+|  | Command | Full Form | Options | Function |
+| ------- | ------- | ----------------------- | --------------- | ----------------- |
+| 디렉토리 관련 | pwd | Print Working Directory |  | 현재 작업 디렉토리 위치 출력 |
+|  | cd | Change Directory | directory\_name | 해당 디렉토리로 이동 |
+|  |  |  | \~ | 홈 디렉토리로 이동 (생략가능) |
+|  |  |  | / | 루트 디렉토리로 이동 |
+|  |  |  | - | 이전 디렉토리로 이동 |
+|  |  |  | .. | 상위 디렉토리로 이동 |
+|  | ls | LiSt |  |  |
 
 ## Terminal 단축키
 
