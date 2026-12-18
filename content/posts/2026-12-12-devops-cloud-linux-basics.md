@@ -104,4 +104,10 @@ Shift + Insert : 붙여넣기 (Ctrl + V: 그래픽 기반 붙여넣기 → 지�
 
 default(ip): 0.0.0.0/0 = 0.0.0.0 \~ 255.255.255.255 (ip주소 전체)
 
+# Ansible
+
+## 설치 및 배포
+
+## Playbook
+
 ※추가 공부할것: search domains, fqdn
