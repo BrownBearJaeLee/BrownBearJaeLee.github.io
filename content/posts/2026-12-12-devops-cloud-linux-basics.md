@@ -3,7 +3,7 @@ title: DevOps & Cloud - Linux Basics
 date: 2026-12-12T00:00:00+09:00
 draft: false
 ---
-# 1일차 (26.12.05): Linux 설치, 기본 명령어
+# Linux 설치, 기본 명령어
 
 ## Linux 설치
 
@@ -33,22 +33,25 @@ Terminal에서 다음으로 설정 인터넷 설정 확인
 
 ※CentOS 기본 환경 구성 ([https://raw.githubusercontent.com/ncs10322/ansible/main/setup.sh)](https://raw.githubusercontent.com/ncs10322/ansible/main/setup.sh)  
 ▷ 보안관련: SELinux &amp; firewalld  
+
 - SELinux (SEcurity Linux) 모드: Red Hat 계열 Linux가 사용하는 보안 기능. 활성화시 패킷 차단 가능성이 있음 → permissive로 변경시 SELinux가 동작은 하지만 정책을 사용하지 않음 (차단X)  
 - firewalld = Red Hat에서 사용하는 방화벽. 켜져 있을시 포트를 직접 열어줘야함  
-※ SELinux, firewalld 모두 실제환경에서는 비활성화 시켜서는 안됨  
-  
+※ SELinux, firewalld 모두 실제환경에서는 비활성화 시켜서는 안됨
+
 ▷ 패키지 Packages  
+
 - httpd (HTTP Daemon): Apache web server package ※이미 인터넷 설정을 해놨고 사용도 가능한데 굳이 다운해야하는이유? 정확히 무슨 차이가 있는지?  
 - gnome-tweaks &amp; gnome-extensions-app: 기타 설정 패키지들 (편의성)
 
 ▷ 절전모드 및 화면잠금 기능 해지  
+
 - created symlink /etc/systemd/system/sleep.target → /dev/null.  
 - created symlink /etc/systemd/system/suspend.target → /dev/null.  
 - created symlink /etc/systemd/system/hibernate.target → /dev/null.  
-- created symlink /etc/systemd/system/hybrid-sleep.target → /dev/null.  
-  
+- created symlink /etc/systemd/system/hybrid-sleep.target → /dev/null.
+
 ▷ .vimrc 파일 생성: vi 편집기 환경구성용  
-  
+
 ▷ 등등등... 정리? ※
 
 VM Cloning  
@@ -63,8 +66,9 @@ Clone Type
 | Cons | 원본 손상시 사용 불가능 | 원본과 용량도 동일 |  |  |
 
 복제 완료후 (full clone시) 이름 &amp; IP 조정  
+
 - 호스트네임 변경: hostnamectl set-hostname "사용할 호스트네임"  
-    설정파일은 즉시 변경되지만 (cat /etc/hostname으로 확인시 바꾼 hostname 출력됨) 사용중인 터미널에는 즉시 반영되지 않음 (∵ 메모리에 이미 이전 hostname으로 올라가 있기 때문. 터미널 재실행하면 변경된 이름으로 보임)  
+  설정파일은 즉시 변경되지만 (cat /etc/hostname으로 확인시 바꾼 hostname 출력됨) 사용중인 터미널에는 즉시 반영되지 않음 (∵ 메모리에 이미 이전 hostname으로 올라가 있기 때문. 터미널 재실행하면 변경된 이름으로 보임)  
 ※- IP 주소 변경: nm-connection-editor &amp; (설정 변경, 저장 후 닫기) → nmcli connection up ens33 → systemctl restart NetworkManager  
 혹은 아래 코드 사용  
 nmcli connection modify ens33 ipv4.addresses "사용할 IP" \\ &amp;&amp; nmcli connection up ens33 &amp;&amp; systemctl restart NetworkManager
